@@ -1,0 +1,57 @@
+{
+  "name": "service-app",
+  "vendor": "kudosio",
+  "version": "0.0.27",
+  "title": "Service App Kudos",
+  "description": "Reference app for VTEX IO Services",
+  "mustUpdateAt": "2018-01-04",
+  "categories": [],
+  "dependencies": {},
+  "builders": {
+    "node": "6.x",
+    "docs": "0.x"
+  },
+  "scripts": {
+    "prereleasy": "bash lint.sh"
+  },
+  "policies": [
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "portal.vtexcommercestable.com.br",
+        "path": "/api/mail-service/pvt/*"
+      }
+    },
+    {
+      "name": "colossus-fire-event"
+    },
+    {
+      "name": "colossus-write-logs"
+    },
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "kudosio.vtexcommercestable.com.br",
+        "path": "/api/oms/pvt/orders/*"
+      }
+    }
+  ],
+  "settingsSchema": {
+    "title": "Kudos private data",
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "title": "api key",
+        "description": "api key for APIs Vtex",
+        "type": "string"
+      },
+      "token": {
+        "title": "token",
+        "description": "token for APIs Vtex",
+        "type": "string"
+      }
+    }
+  },
+  "credentialType": "absolute",
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}
